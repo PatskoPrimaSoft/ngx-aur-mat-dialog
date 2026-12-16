@@ -5,11 +5,11 @@
 }
 
 .title-content-container {
-  font-family: var(--mdc-dialog-subhead-font, Roboto, sans-serif);
-  line-height: var(--mdc-dialog-subhead-line-height, 1.5rem);
-  font-size: var(--mdc-dialog-subhead-size, 1rem);
-  font-weight: var(--mdc-dialog-subhead-weight, 400);
-  letter-spacing: var(--mdc-dialog-subhead-tracking, 0.03125em);
+  font-family: var(--mat-dialog-subhead-font, Roboto, sans-serif);
+  line-height: var(--mat-dialog-subhead-line-height, 1.5rem);
+  font-size: var(--mat-dialog-subhead-size, 1rem);
+  font-weight: var(--mat-dialog-subhead-weight, 400);
+  letter-spacing: var(--mat-dialog-subhead-tracking, 0.03125em);
   margin-top: 16px;
 }
 
