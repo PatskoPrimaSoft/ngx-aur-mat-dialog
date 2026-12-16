@@ -5,7 +5,6 @@ import {MatButtonModule} from "@angular/material/button";
 import {MatTooltip} from "@angular/material/tooltip";
 import {MatIcon} from "@angular/material/icon";
 import {MatProgressSpinner} from "@angular/material/progress-spinner";
-import {NgIf} from "@angular/common";
 import {AurDialogBaseComponent} from "./scrollable/base/ngx-aur-mat-dialog-base/aur-dialog-base.component";
 import {AurDialogContentDirective} from "./aur-dialog-content.directive";
 import {AurDialogActionsDirective} from "./aur-dialog-actions.directive";
@@ -26,7 +25,6 @@ import {AurDialogTitleDirective} from "./aur-dialog-title.directive";
     MatTooltip,
     MatIcon,
     MatProgressSpinner,
-    NgIf,
     AurDialogTitleDirective,
     AurDialogContentDirective,
     AurDialogActionsDirective,
