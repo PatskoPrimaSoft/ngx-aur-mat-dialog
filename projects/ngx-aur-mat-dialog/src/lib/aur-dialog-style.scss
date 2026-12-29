@@ -1,0 +1,79 @@
+@use '@angular/material' as mat;
+
+.aur-dialog-content .mat-horizontal-stepper-wrapper {
+  height: 100% !important;
+}
+
+.aur-dialog-content .mat-horizontal-content-container {
+  overflow: auto !important;
+}
+
+.aur-dialog-content .mat-stepper-horizontal {
+  height: 100%;
+}
+
+/* setup displaying action-buttons */
+.aur-dialog-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+
+/*stepper with actions inside of mat stepper*/
+.aur-dialog-inner-actions {
+
+  .mat-horizontal-content-container {
+    overflow: hidden !important;
+    flex-grow: 1;
+    padding: 0;
+  }
+
+  .mat-horizontal-stepper-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mat-horizontal-stepper-content.mat-horizontal-stepper-content-current {
+    height: 100%;
+  }
+
+  .aur-dialog-stepper-content {
+    flex-grow: 1;
+    overflow: auto;
+  }
+
+  .aur-dialog-action-buttons {
+    justify-content: center;
+  }
+}
+
+body[data-ds-theme] .aur-dialog-pane {
+  @include mat.dialog-overrides((
+    container-color: var(--ds-surface),
+    container-shape: var(--ds-radius-xl),
+    container-elevation-shadow: var(--ds-shadow-lg),
+    subhead-color: var(--ds-fg-strong),
+    supporting-text-color: var(--ds-fg),
+    actions-padding: var(--ds-pad-sm) var(--ds-pad-lg),
+    content-padding: 0,
+    with-actions-content-padding: 0,
+    headline-padding: 0,
+  ));
+
+  .aur-dialog-action-buttons {
+    gap: var(--ds-gap-sm, 8px);
+  }
+
+  // Material adds a second 8px margin between adjacent Material actions.
+  mat-dialog-actions.aur-dialog-action-buttons > .mat-mdc-button-base + .mat-mdc-button-base {
+    margin-inline-start: 0;
+  }
+
+  .aur-dialog-inner-actions .mat-horizontal-stepper-content {
+    gap: var(--ds-gap-sm);
+  }
+}
+
+body[data-ds-theme] .aur-dialog-backdrop {
+  background-color: var(--ds-n-a60);
+}

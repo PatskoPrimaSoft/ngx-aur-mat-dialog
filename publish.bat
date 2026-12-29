@@ -1,7 +1,7 @@
 @echo off
 
 echo Building ngx-aur-mat-dialog...
-call ng build ngx-aur-mat-dialog
+call npm run build_lib
 if errorlevel 1 goto error
 
 echo Navigating to dist/ngx-aur-mat-dialog...

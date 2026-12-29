@@ -2,6 +2,7 @@
   "name": "ngx-aur-mat-dialog",
   "version": "21.0.0",
   "peerDependencies": {
+    "@angular/cdk": "^21.2.14",
     "@angular/core": "^21.2.27",
     "@angular/material": "^21.2.14"
   },

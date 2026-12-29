@@ -1,16 +1,15 @@
+@use '@angular/material' as mat;
+
 :host {
   height: 100%;
+  min-height: 0;
+  max-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-.title-content-container {
-  font-family: var(--mat-dialog-subhead-font, Roboto, sans-serif);
-  line-height: var(--mat-dialog-subhead-line-height, 1.5rem);
-  font-size: var(--mat-dialog-subhead-size, 1rem);
-  font-weight: var(--mat-dialog-subhead-weight, 400);
-  letter-spacing: var(--mat-dialog-subhead-tracking, 0.03125em);
-  margin-top: 16px;
+:host-context(.aur-dialog-auto-height) {
+  max-height: min(90dvh, 760px);
 }
 
 .close-button {
@@ -36,22 +35,141 @@
   left: 8px;
 }
 
-.aur-dialog-content {
+mat-dialog-content.aur-dialog-content {
   display: flex;
   flex-direction: column;
-  height: 100%;
-}
-
-mat-dialog-content {
   flex-grow: 1;
-  max-height: 100vh;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
 }
 
 .scrollable-content {
   flex-grow: 1;
   overflow: auto;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
 }
 
 mat-dialog-actions {
   margin-top: auto;
+}
+
+// Keep Material's title/content adjacency and the existing projection slots.
+:host-context(body[data-ds-theme]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  border-radius: var(--ds-radius-xl);
+  box-sizing: border-box;
+  border: var(--ds-border-width) solid var(--ds-border);
+  overflow: hidden;
+
+  .title {
+    grid-area: 1 / 2;
+    height: auto;
+    margin: 0;
+    padding: var(--ds-pad-md) var(--ds-gap-sm-plus) var(--ds-pad-md) var(--ds-pad-lg);
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .title-text {
+    font: var(--ds-type-title);
+    letter-spacing: var(--ds-tracking-tight);
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .spinner, .close-button {
+    position: static;
+    align-self: center;
+    margin-block: var(--ds-pad-md);
+  }
+
+  .spinner {
+    grid-area: 1 / 1;
+    margin-inline-start: var(--ds-pad-lg);
+
+    mat-spinner {
+      @include mat.progress-spinner-overrides((active-indicator-color: var(--ds-brand)));
+    }
+  }
+
+  .spinner + .title {
+    padding-inline-start: var(--ds-gap-sm-plus);
+  }
+
+  .close-button {
+    grid-area: 1 / 3;
+    margin-inline-end: var(--ds-pad-lg);
+    z-index: auto;
+    transition: var(--ds-transition-control);
+    @include mat.icon-button-overrides((
+      container-shape: var(--ds-radius-xs),
+      state-layer-size: var(--ds-control-h),
+      icon-size: var(--ds-icon),
+      icon-color: var(--ds-fg-muted),
+      disabled-icon-color: var(--ds-fg-disabled),
+      hover-state-layer-opacity: 0,
+      pressed-state-layer-opacity: 0,
+      focus-state-layer-opacity: 0,
+      ripple-color: transparent,
+    ));
+
+    mat-icon {
+      width: var(--ds-icon);
+      height: var(--ds-icon);
+      font-size: var(--ds-icon);
+    }
+
+    // Keep the default glyph visible without a ligature font.
+    .default-close {
+      font-size: 0;
+      &::before {
+        content: '×';
+        font: var(--ds-icon) / 1 sans-serif;
+      }
+    }
+
+    &:enabled:hover { background-color: var(--ds-surface-hover); }
+    &:enabled:active { background-color: var(--ds-surface-active); }
+    &:disabled { background-color: var(--ds-surface-disabled); }
+
+    &:focus-visible {
+      outline: var(--ds-focus-width) solid var(--ds-focus-color);
+      outline-offset: var(--ds-focus-offset);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  mat-dialog-content.aur-dialog-content {
+    grid-area: 2 / 1 / 3 / -1;
+    padding: var(--ds-pad-lg);
+    font: var(--ds-type-body);
+    letter-spacing: var(--ds-tracking-normal);
+  }
+
+  .scrollable-content {
+    overflow-wrap: anywhere;
+  }
+
+  .aur-dialog-content:has(> .scrollable-content:only-child:empty) {
+    padding: 0;
+  }
+
+  mat-dialog-actions {
+    grid-area: 3 / 1 / 4 / -1;
+    min-height: 0;
+    background-color: var(--ds-bg);
+    border-block-start: var(--ds-border-width) solid var(--ds-border);
+  }
 }

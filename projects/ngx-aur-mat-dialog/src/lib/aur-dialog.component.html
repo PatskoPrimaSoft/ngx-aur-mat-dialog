@@ -1,20 +1,21 @@
 <button mat-icon-button
+        [aria-label]="closeAriaLabel || closeTooltip || 'Close dialog'"
         class="close-button {{closeIconClass}}"
         [matTooltip]="closeTooltip"
         [matTooltipShowDelay]="closeTooltipShowDelay"
         [tabIndex]="-1"
         mat-dialog-close>
-  <mat-icon>{{ closeIcon }}</mat-icon>
+  <mat-icon [class.default-close]="closeIcon === 'close' && !closeIconClass">{{ closeIcon }}</mat-icon>
 </button>
 
 @if (showSpinner) {
-  <mat-icon class="spinner">
-    <mat-spinner diameter="20" color="accent"></mat-spinner>
-  </mat-icon>
+  <span class="spinner" role="status" [attr.aria-label]="loadingAriaLabel">
+    <mat-spinner diameter="20" color="accent" aria-hidden="true"></mat-spinner>
+  </span>
 }
 
 <div mat-dialog-title class="title">
-  <div>
+  <div class="title-text">
     @if (aurDialogTitleContent) {
       <ng-content select="[aurDialogTitle]"></ng-content>
     } @else {
@@ -29,7 +30,7 @@
   <ng-content select="[aurDialogStickyHeader]">
   </ng-content>
 
-  <div class="scrollable-content">
+  <div class="scrollable-content" aurDialogScrollFocus>
     <ng-content select="[aurDialogContent]">
     </ng-content>
   </div>

@@ -1,6 +1,6 @@
 import {NgModule} from '@angular/core';
 import {AurDialogComponent} from './aur-dialog.component';
-import {MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule} from "@angular/material/dialog";
+import {MAT_DIALOG_DEFAULT_OPTIONS, MatDialogConfig, MatDialogModule} from "@angular/material/dialog";
 import {MatButtonModule} from "@angular/material/button";
 import {MatTooltip} from "@angular/material/tooltip";
 import {MatIcon} from "@angular/material/icon";
@@ -12,6 +12,7 @@ import {MatStepperModule} from "@angular/material/stepper";
 import {AurDialogStickyFooterDirective} from "./aur-dialog-sticky-footer.directive";
 import {AurDialogStickyHeaderDirective} from "./aur-dialog-sticky-header.directive";
 import {AurDialogTitleDirective} from "./aur-dialog-title.directive";
+import {DialogScrollFocusDirective} from './dialog-scroll-focus.directive';
 
 
 @NgModule({
@@ -21,6 +22,7 @@ import {AurDialogTitleDirective} from "./aur-dialog-title.directive";
   ],
   imports: [
     MatDialogModule,
+    DialogScrollFocusDirective,
     MatButtonModule,
     MatTooltip,
     MatIcon,
@@ -43,7 +45,8 @@ import {AurDialogTitleDirective} from "./aur-dialog-title.directive";
   providers: [
     {
       provide: MAT_DIALOG_DEFAULT_OPTIONS,
-      useValue: {autoFocus: false}
+      // Material replaces its defaults with this provider before applying open() options.
+      useFactory: (): MatDialogConfig => ({...new MatDialogConfig(), autoFocus: false})
     }
   ]
 })

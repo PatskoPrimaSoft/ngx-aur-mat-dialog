@@ -1,20 +1,24 @@
-# NgxAurMatDialog
+# ngx-aur-mat-dialog
 
-## Overview
+Angular Material dialog layout with sticky headers and footers, scrollable content, actions and stepper examples.
 
-`NgxAurMatDialog` is a customizable dialog component for Angular applications using Angular Material. It allows for flexible dialog configurations including custom titles, icons, tooltips, and content. This component supports dynamic insertion of content, actions, and optional spinner for loading states.
+See the [package guide](projects/ngx-aur-mat-dialog/README.md) for installation, usage and keyboard behavior.
 
-## Features
+## Development
 
-- Customizable dialog title and close icon.
-- Configurable tooltip for the close button.
-- Optional spinner for loading states.
-- Supports inserting content via Angular's `ContentChild`.
-- Fully responsive and accessible.
+```sh
+npm ci
+npm start
+```
 
-## Installation
+The demo uses the library source directly. To run the browser tests and build both projects, use the following commands with Chrome installed.
 
-Before you can use the `NgxAurMatDialog` component, make sure you have Angular and Angular Material installed in your project. If not, you can add them by running:
+```sh
+npm test -- --watch=false --browsers=DialogChrome
+npm run build_lib
+npm run build -- demo --configuration production
+```
 
-```bash
-npm install @angular/material @angular/cdk @angular/animations
+Edit global styles in `projects/ngx-aur-mat-dialog/src/lib/aur-dialog-style.scss`. Run `npm run styles` and include the generated CSS with the source so direct Angular CLI builds can copy it. Use `npm run styles:check` to check for stale CSS.
+
+Run `npm run package` to build a local tarball in `dist/ngx-aur-mat-dialog`.
